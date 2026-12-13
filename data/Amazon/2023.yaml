@@ -3,3 +3,4 @@ chrony::leapsectz: right/UTC
 chrony::ntsdumpdir: /var/lib/chrony
 chrony::makestep_seconds: 1.0
 chrony::options: '-F 2'
+chrony::options_template: chrony/chronyd_amazon.epp

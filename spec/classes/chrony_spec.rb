@@ -524,7 +524,7 @@ describe 'chrony' do
             is_expected.not_to contain_file('/etc/default/chrony')
           end
 
-          if (facts[:os]['release']['major'] = '8')
+          if facts[:os]['release']['major'] == '8'
             context 'on RedHat 8 family with default parameters' do
               it 'contains an empty OPTIONS line' do
                 is_expected.to contain_file('/etc/sysconfig/chronyd').with_content(%r{^OPTIONS=""$})
@@ -543,6 +543,16 @@ describe 'chrony' do
 
             it 'contains the custom OPTIONS line' do
               is_expected.to contain_file('/etc/sysconfig/chronyd').with_content(%r{^OPTIONS="-4 -u chrony"$})
+            end
+          end
+
+          if facts[:os]['name'] == 'Amazon' && facts[:os]['release']['major'] == '2023'
+            it 'keeps USE_AMAZON_NTP_POOL for amazon-chrony-config' do
+              is_expected.to contain_file('/etc/sysconfig/chronyd').with_content(%r{^USE_AMAZON_NTP_POOL="yes"$})
+            end
+          else
+            it 'does not set USE_AMAZON_NTP_POOL' do
+              is_expected.to contain_file('/etc/sysconfig/chronyd').without_content(%r{USE_AMAZON_NTP_POOL})
             end
           end
         when 'Debian'
