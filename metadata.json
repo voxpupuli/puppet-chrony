@@ -55,7 +55,8 @@
     {
       "operatingsystem": "Amazon",
       "operatingsystemrelease": [
-        "2023"
+        "2023",
+        "2027"
       ]
     },
     {

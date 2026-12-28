@@ -553,7 +553,7 @@ describe 'chrony' do
             end
           end
 
-          if facts[:os]['name'] == 'Amazon' && facts[:os]['release']['major'] == '2023'
+          if facts[:os]['name'] == 'Amazon'
             it 'keeps USE_AMAZON_NTP_POOL for amazon-chrony-config' do
               is_expected.to contain_file('/etc/sysconfig/chronyd').with_content(%r{^USE_AMAZON_NTP_POOL="yes"$})
             end
