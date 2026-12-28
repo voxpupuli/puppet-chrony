@@ -213,8 +213,10 @@
 #   Configures how to insert the leap second mode.
 # @param leapsectz
 #   Specifies a timezone that chronyd can use to determine the offset between UTC and TAI.
+#   Use `false` to omit it, e.g. to override this module's OS-specific data.
 # @param leapseclist
 #   Specifies the path to a file containing a list of leap seconds and TAI-UTC offsets in NIST/IERS format.
+#   Use `false` to omit it, e.g. to override this module's OS-specific data.
 # @param maxdistance
 #   Sets the maximum root distance of a source to be acceptable for synchronisation of the clock.
 # @param maxslewrate
@@ -341,8 +343,8 @@ class chrony (
   String[1] $wait_name                                             = 'chrony-wait.service',
   Optional[String] $smoothtime                                     = undef,
   Optional[Enum['system', 'step', 'slew', 'ignore']] $leapsecmode  = undef,
-  Optional[String] $leapsectz                                      = undef,
-  Optional[Stdlib::Absolutepath] $leapseclist                      = undef,
+  Optional[Variant[Boolean[false],String[1]]] $leapsectz           = undef,
+  Optional[Variant[Boolean[false],Stdlib::Unixpath]] $leapseclist  = undef,
   Optional[Float] $maxdistance                                     = undef,
   Optional[Float] $maxslewrate                                     = undef,
   Optional[Float] $maxupdateskew                                   = undef,

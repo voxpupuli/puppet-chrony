@@ -725,17 +725,19 @@ Default value: `undef`
 
 ##### <a name="-chrony--leapsectz"></a>`leapsectz`
 
-Data type: `Optional[String]`
+Data type: `Optional[Variant[Boolean[false],String[1]]]`
 
 Specifies a timezone that chronyd can use to determine the offset between UTC and TAI.
+Use `false` to omit it, e.g. to override this module's OS-specific data.
 
 Default value: `undef`
 
 ##### <a name="-chrony--leapseclist"></a>`leapseclist`
 
-Data type: `Optional[Stdlib::Absolutepath]`
+Data type: `Optional[Variant[Boolean[false],Stdlib::Unixpath]]`
 
 Specifies the path to a file containing a list of leap seconds and TAI-UTC offsets in NIST/IERS format.
+Use `false` to omit it, e.g. to override this module's OS-specific data.
 
 Default value: `undef`
 

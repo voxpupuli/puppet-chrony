@@ -102,6 +102,13 @@ describe 'chrony' do
             end
             it { is_expected.to contain_file(config_file).with_content(%r{^\s*driftfile /var/lib/chrony/drift$}) }
             it { is_expected.to contain_file(config_file).with_content(%r{^\s*rtcsync$}) }
+
+            if %w[9 10].include?(facts[:os]['release']['major'])
+              it { is_expected.to contain_file(config_file).with_content(%r{^\s*leapsectz right/UTC$}) }
+            else
+              it { is_expected.to contain_file(config_file).without_content(%r{^\s*leapsectz}) }
+            end
+
             it { is_expected.to contain_file(config_file).without_content(%r{^\s*dumpdir}) }
             it { is_expected.to contain_file(config_file).without_content(%r{^\s*ntpsigndsocket}) }
             it { is_expected.to contain_file(config_file).without_content(%r{^\s*\n\s*$}) }
@@ -723,6 +730,19 @@ describe 'chrony' do
         end
 
         it { is_expected.not_to contain_file(config_file).with_content(%r{^\s*local stratum}) }
+      end
+
+      context 'disable leapsectz and leapseclist' do
+        let(:params) do
+          {
+            leapsectz: false,
+            leapseclist: false,
+          }
+        end
+
+        it { is_expected.to compile.with_all_deps }
+        it { is_expected.not_to contain_file(config_file).with_content(%r{^\s*leapsectz}) }
+        it { is_expected.not_to contain_file(config_file).with_content(%r{^\s*leapseclist}) }
       end
 
       context 'local orphan default' do
