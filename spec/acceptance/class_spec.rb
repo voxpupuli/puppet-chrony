@@ -19,7 +19,7 @@ describe 'chrony class:' do
     it { is_expected.to be_installed }
   end
 
-  if fact('os.name') == 'Amazon' && fact('os.release.major') == '2023'
+  if fact('os.name') == 'Amazon'
     describe command('systemctl restart chronyd') do
       its(:exit_status) { is_expected.to eq 0 }
     end
